@@ -1,0 +1,12 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Test",
+      "command": "python3 -B workflow/check.py",
+      "icon": "test",
+      "runOnWorktreeCreate": false
+    }
+  ]
+}

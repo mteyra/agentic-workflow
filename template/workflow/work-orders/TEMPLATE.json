@@ -1,0 +1,16 @@
+{
+  "id": "WO-000",
+  "tier": "STANDARD",
+  "scope": [
+    "src/example.py"
+  ],
+  "goal": "Replace with purpose and exact acceptance boundary",
+  "criteria": [
+    "Replace with observable behavior"
+  ],
+  "risks": [],
+  "motivation": "Label AI text or quote owner verbatim",
+  "rollback": "Required for CRITICAL",
+  "handSteps": "Local only",
+  "title": "Short feature name"
+}

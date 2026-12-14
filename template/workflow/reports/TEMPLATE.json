@@ -1,0 +1,30 @@
+{
+  "candidate": "full SHA",
+  "verifier": "fresh session ID",
+  "checks": [
+    {
+      "criterion": "exact criterion",
+      "status": "UNKNOWN",
+      "evidence": "command, observed result and limitations"
+    }
+  ],
+  "verdict": "UNKNOWN",
+  "reviews": [],
+  "failures": [],
+  "summary": "AI summary",
+  "builder": "session ID",
+  "attempt": 1,
+  "testsPassed": false,
+  "approval": {
+    "owner": "",
+    "quote": "",
+    "digest": "",
+    "rollbackEvidence": "",
+    "order": "full order SHA",
+    "run": "T3 run ID",
+    "answeredAt": "app decision time"
+  },
+  "pendingAtStart": null,
+  "activeAtStart": null,
+  "tests": "command and result"
+}

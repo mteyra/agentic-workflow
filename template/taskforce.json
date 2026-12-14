@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "sensitive": [
+    "auth",
+    "secret",
+    "privacy",
+    "security",
+    "deploy",
+    "infra",
+    "migrations",
+    "workflow/",
+    ".github/",
+    ".codex/",
+    ".claude/",
+    ".agents/",
+    "AGENTS.md",
+    "profiles.json",
+    "taskforce.json",
+    "t3.json",
+    ".taskforce-lock.json",
+    "PROJECT.md",
+    "tests/"
+  ],
+  "nativeOnly": true
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/workflow/shell/hooks/adapter.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
