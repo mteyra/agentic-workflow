@@ -220,8 +220,19 @@ Keep the pre-upgrade commit and old distribution. Test the result in isolation, 
 
 ## Offline distribution checks
 
-From the reviewed distribution root, use `python3 -B test_factory.py` and `python3 -B test_lanes.py`. From a trusted generated project run `python3 -B workflow/check.py` to execute its guard tests and any project unit tests. Do not run unfamiliar project code in a sensitive environment.
+From the reviewed distribution root, use `python3 -B test_factory.py` and `python3 -B test_lanes.py`. In a trusted generated project, run `python3 -B workflow/check.py` on your dedicated review branch to execute guard tests and any project unit tests. Do not run unfamiliar project code in a sensitive environment.
+
+**Known 2.0.0 discrepancy on committed main.** The factory runs checks before the initial commit, when the branch lookup has no resolved HEAD. All 18 starter checks pass there. On a freshly initialized project, running the same checks from committed `main` gives one error in [test_registered_commands](template/workflow/shell/hooks/test_adapter.py). The test assumes a simulated `wrangler deploy` event always gets a denial. The [guard](template/workflow/shell/hooks/guard.py) intentionally treats main differently. The [adapter](template/workflow/shell/hooks/adapter.py) returns an empty object, so the test cannot find `hookSpecificOutput`. An empty response supplies no permission. These checks feed synthetic data to a hook. They do not deploy anything.
+
+To reproduce the supported review path, from the distribution directory with the freshly created, clean example use
+
+```sh
+git -C ../example switch -c review-starter &&
+(cd ../example && python3 -B workflow/check.py)
+```
+
+Expect 18 passing starter checks on that branch. Keep any failing result on main visible. Do not skip tests or change the guard to get a green result. Check all real project changes on the exact candidate.
 
 ## Deferred work
 
-Pre-submission Builder feedback, more visible approval and completion notifications, confirmed mobile delivery and a universal preview system are outside this release. The current runner tests submitted candidates. Follow the live journal. Define the actual preview commands in each adopting project.
+Make the adapter test distinguish branch contexts in a future reviewed fix. Pre-submission Builder feedback, more visible approval and completion notifications, confirmed mobile delivery and a universal preview system are outside this release. The current runner tests submitted candidates. Follow the live journal. Define the actual preview commands in each adopting project.

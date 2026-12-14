@@ -52,6 +52,8 @@ Expect a plan, then a local Git repository on `main` with the starter checks pas
 
 For a first conversation, open **Add project** in T3, select the new directory, then **New thread**. Check the environment, workspace, single authorized provider, model and permission mode before you send anything. On a new setup, have the project owner authorize a suitable conversation account first. Ask the first question above. For implementation, use [the baseline and approval steps](OPERATING.md#prepare-a-native-order). Bring your own authorized accounts. Never put credentials into the project.
 
+**Known 2.0.0 check limitation.** Creation runs 18 starter checks successfully before the initial commit. For subsequent project checks use a review branch. On committed `main` one adapter test expects a denial where the hook returns a neutral response. See [the reproduction and limits](OPERATING.md#offline-distribution-checks). This never authorizes deployment.
+
 To check the distribution without calling a model, run `python3 -B test_factory.py` and `python3 -B test_lanes.py` from its root.
 
 If you already have a project, [compare or upgrade it](OPERATING.md#upgrade-or-adopt) on a separate branch. Keep its decisions, toolchain and safeguards. Do not initialize over it.
