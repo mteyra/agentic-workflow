@@ -20,11 +20,11 @@ It feels like a new frontier model comes out every week. I like trying them, but
 
 ---
 
-## How I made everything replaceable
+## So I made everything replaceable
 
 <div align="justify">
 
-I wanted to change which model builds the next feature without changing how I know it works. So I split the workflow into three parts. **Models** fill roles, **T3 Code** coordinates them, and **Git** keeps the project’s memory.
+ **Models** fill roles, **T3 Code** coordinates them, and **Git** keeps the project’s memory.
 
 </div>
 
