@@ -15,15 +15,8 @@
 
 <div align="justify">
 
-It feels like a new frontier model comes out every week. I like trying them. I got tired of spending my first conversation with a new agent reconstructing my last conversation with the old one.
+It feels like a new frontier model comes out every week. I like trying them, but I got tired of spending my first conversation with a new agent reconstructing my last conversation with the old one.
 
-Moving the code took one command. The rest was buried in old chats.
-
-*Why did we rule that out? Which version passed the tests? Where did we leave off?*
-
-</div>
-
-> **I wanted `git clone` to bring my workflow with it.**
 
 ---
 
