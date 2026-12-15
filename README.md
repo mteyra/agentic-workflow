@@ -22,7 +22,7 @@ It feels like a new frontier model comes out every week. I like trying them, but
 
 ## So I made everything replaceable
 <div align="justify">
-  All my subscriptions in one location. All my Projects reachable from anywhere. And all my context, reasoning, and decisions saved persistently on Git.
+  All subscriptions in one location. All Projects reachable from anywhere. And all my reasoning saved persistently on Git.
 </div>
 
 <p align="center">
