@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#try-the-starter-locally">Quick start</a> &nbsp;·&nbsp;
+  <a href="#make-it-part-of-your-project">Quick start</a> &nbsp;·&nbsp;
   <a href="OPERATING.md">Operating guide</a> &nbsp;·&nbsp;
   <a href="CATALOG.md">Catalog</a>
 </p>
@@ -17,15 +17,15 @@
 
 It feels like a new frontier model comes out every week. I like trying them, but I got tired of spending my first conversation with a new agent reconstructing my last conversation with the old one.
 
+</div>
 
 ---
 
-## So I made everything replaceable
-<div align="justify">
-  All my subscriptions in one location. All my projects reachable from anywhere. And all my reasoning saved persistently on Git.
+### So I made everything replaceable
 
-  .
-</div>
+All my subscriptions in one location.&emsp;&nbsp;All my projects reachable from anywhere.&emsp;&nbsp;And all my reasoning saved persistently on Git.
+
+<br>
 
 <p align="center">
   <picture>
@@ -35,19 +35,17 @@ It feels like a new frontier model comes out every week. I like trying them, but
   </picture>
 </p>
 
-<div align="justify">
-
-**Change subscriptions.** If I drop Gemini or switch to Claude, I just [approve a new role mapping](OPERATING.md#models-permissions-and-context) before the next order. The [role instructions](template/workflow/agents/) stay the same.
-
-**Change machines.** The repository travels across operating systems and clouds. I set up compatible tools, accounts and permissions on the new machine. Live jobs and approvals stay on the original host.
-
-**Change coding apps.** I can point a new agent at the same project files. To automate the workflow in another app, I’d need an [adapter](native/) for approvals, isolated work and verification.
-
-**Change Git hosts.** Moving off GitHub keeps every commit ID intact. Replacing Git itself would require equivalents for worktrees and the checks that tie each verdict to an exact commit.
-
-</div>
+<p align="center">
+  Swap any part of the stack:
+  <a href="docs/CUSTOMIZING.md#change-subscriptions">subscriptions</a> &nbsp;·&nbsp;
+  <a href="docs/CUSTOMIZING.md#change-machines">machines</a> &nbsp;·&nbsp;
+  <a href="docs/CUSTOMIZING.md#change-coding-apps">coding apps</a> &nbsp;·&nbsp;
+  <a href="docs/CUSTOMIZING.md#change-git-hosts">Git hosts</a>
+</p>
 
 ---
+
+<br>
 
 ## Working with Taskforce
 
@@ -75,11 +73,13 @@ You don’t have to pick a mode. The Architect [chooses the lightest eligible ti
 
 ---
 
-## Try the starter locally
+<br>
+
+## Make it part of your project
 
 <div align="justify">
 
-You need Python 3.12 and Git with your author identity configured. Review the [starter script](factory.py), then run these commands where both directory names are free.
+Adopt Agentic Workflow in a new repository in three commands, or bring it into an existing project on a branch. Requires Python 3.12 and Git.
 
 </div>
 
@@ -91,21 +91,15 @@ python3 -B factory.py ../my-project
 
 <div align="justify">
 
-The starter runs **18 checks** and creates a separate Git repository. Open `my-project`, fill in `PROJECT.md` and point your coding agent at `AGENTS.md`. You can start without T3.
+Open `my-project`, describe your project in `PROJECT.md`, and point any coding agent at `AGENTS.md` — it works with or without T3 Code.
 
-</div>
-
-### Make it part of your project
-
-<div align="justify">
-
-Try the handoff yourself. Record a decision and the alternative you ruled out in `workflow/decisions.md`. Update `workflow/STATE.md` with the next step. On a working branch, commit both and ask a fresh agent to start at `AGENTS.md`. Can the new agent explain where you left off and why?
-
-For an existing repository, [compare the starter on a branch](OPERATING.md#upgrade-or-adopt) and keep your project’s own rules. For [native T3 automation](OPERATING.md#prepare-a-native-order), register the project and get its acceptance tests and provider profiles approved on `main` before the first order.
+Already have a repository? Follow the [adoption and upgrade guide](OPERATING.md#upgrade-or-adopt). Want the automated T3 build-and-verify loop? See [native T3 setup](OPERATING.md#prepare-a-native-order) in the [operating guide](OPERATING.md).
 
 </div>
 
 ---
+
+<br>
 
 ## What has been exercised
 
