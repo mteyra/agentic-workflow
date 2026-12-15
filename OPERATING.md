@@ -1,6 +1,6 @@
 # Operating Agentic Workflow
 
-This guide covers Taskforce 2.0.0 and the T3 Code 0.1.16 interface. Start with [installation](README.md#make-it-part-of-your-project). Use one authoritative environment per active order.
+This guide covers Taskforce 2.0.0 and the T3 Code 0.1.16 interface. Start with [installation](README.md#how-to-set-it-up). Use one authoritative environment per active order.
 
 [Conversation](#start-a-conversation) · [Tiers](#pick-a-tier) · [Models and context](#models-permissions-and-context) · [Instructions](#what-a-new-agent-reads) · [Launch](#prepare-a-native-order) · [Recovery and evidence](#follow-recover-and-identify-the-result) · [Try](#try-the-integrated-feature) · [Upgrade](#upgrade-or-adopt)
 

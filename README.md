@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#make-it-part-of-your-project">Quick start</a> &nbsp;·&nbsp;
+  <a href="#how-to-set-it-up">Quick start</a> &nbsp;·&nbsp;
   <a href="OPERATING.md">Operating guide</a> &nbsp;·&nbsp;
   <a href="CATALOG.md">Catalog</a>
 </p>
@@ -45,8 +45,6 @@ All my subscriptions in one location.&emsp;&nbsp;All my projects reachable from 
 
 ---
 
-<br>
-
 ## Working with Taskforce
 
 <div align="justify">
@@ -73,13 +71,11 @@ You don’t have to pick a mode. The Architect [chooses the lightest eligible ti
 
 ---
 
-<br>
-
-## Make it part of your project
+## How to set it up
 
 <div align="justify">
 
-Adopt Agentic Workflow in a new repository in three commands, or bring it into an existing project on a branch. Requires Python 3.12 and Git.
+**New project** (requires Python 3.12 and Git — works with any coding agent, with or without T3 Code):
 
 </div>
 
@@ -91,15 +87,15 @@ python3 -B factory.py ../my-project
 
 <div align="justify">
 
-Open `my-project`, describe your project in `PROJECT.md`, and point any coding agent at `AGENTS.md` — it works with or without T3 Code.
+Open `my-project`, describe your project in `PROJECT.md`, and start your agent from `AGENTS.md`. Decisions go in `workflow/decisions.md` and current progress lives in `workflow/STATE.md`, so any new agent picks up where the last one left off.
 
-Already have a repository? Follow the [adoption and upgrade guide](OPERATING.md#upgrade-or-adopt). Want the automated T3 build-and-verify loop? See [native T3 setup](OPERATING.md#prepare-a-native-order) in the [operating guide](OPERATING.md).
+**Existing repository:** generate a clean sibling or compare the starter on a branch using the [adoption and upgrade guide](OPERATING.md#upgrade-or-adopt) so your project keeps its own rules.
+
+**Automated T3 loop:** register the repository in T3 Code, add your approved provider/model pairs to `profiles.json`, and follow [native T3 setup](OPERATING.md#prepare-a-native-order) to run the automated Builder, sandboxed tests and fresh Verifier loop.
 
 </div>
 
 ---
-
-<br>
 
 ## What has been exercised
 
