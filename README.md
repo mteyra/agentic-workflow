@@ -1,69 +1,154 @@
-# Agentic Workflow
+<h1 align="center">Agentic Workflow</h1>
 
-I got tired of rebuilding my development workflow every time I changed models, coding apps, subscriptions or computers. I want to be able to put a project down, come back with different tools and find out what I decided, what I tried, what failed and which version I can actually use.
+<p align="center">
+  <strong>A portable workflow for AI coding agents.</strong><br>
+  Change models, apps or machines without losing the decisions behind your code.
+</p>
 
-This is my personal, evolving system for doing that. **Taskforce** is the development workflow. The [catalog](CATALOG.md) lists what I use today. The [operating guide](OPERATING.md) is the practical reference for running it.
+<p align="center">
+  <a href="#try-the-starter-locally">Quick start</a> &nbsp;·&nbsp;
+  <a href="OPERATING.md">Operating guide</a> &nbsp;·&nbsp;
+  <a href="CATALOG.md">Catalog</a>
+</p>
 
-## A question, a small edit and a feature
+---
 
-These are ordinary messages I can type in a project conversation.
+<div align="justify">
 
-> Explain how we decide which files to include. Answer only. No changes.
+It feels like a new frontier model comes out every week. I like trying them. I got tired of spending my first conversation with a new agent reconstructing my last conversation with the old one.
 
-> QUICK if eligible. In docs/usage.md change “List the file.” to “List the files.” Show me the diff.
+Moving the code took one command. The rest was buried in old chats.
 
-> Act as Architect. Design a filter for archived items. Agree with me on what happens to old data and how I can try it. Tell me the tier and team before preparing an order. Wait for my decision.
+*Why did we rule that out? Which version passed the tests? Where did we leave off?*
 
-A question needs no team. QUICK is deliberately narrow. A feature normally needs a reviewed scope, a Builder and an independent Verifier. Sensitive work gets extra review. The labels describe the process I want. Typing them does not start automation.
+</div>
 
-## What Taskforce does
+> **I wanted `git clone` to bring my workflow with it.**
 
-For supported work the Architect and I agree on an immutable order. I check the exact scope and model choices in T3 and choose **go** or **hold**. T3 coordinates implementation in an isolated checkout, deterministic testing, independent review and any bounded corrections. I get the verified commit, evidence and a way to try the result. I decide what to merge.
+---
 
-One example of the difference between advice and enforcement is the **three-attempt limit**. Before starting a Builder, the [native workflow](native/taskforce.ts) reserves a numbered claim. The [Git bridge](native/bridge.py) checks the approved order, previous claims and commit chain, then creates the claim only if it is absent. It refuses a fourth. A failed implementation remains in the history. An interrupted attempt can consume a claim even without a finished candidate. Starting another conversation does not restore the budget.
+## How I made everything replaceable
 
-| What I want to keep | Where it lives | What changing tools means |
-| --- | --- | --- |
-| Reasoning and roles | Short, readable instructions | Choose an authorized model and check how its client loads instructions and applies permissions. |
-| Execution | T3 Code, a manual workflow definition and trusted local steps | Another orchestrator needs an adapter for approvals, isolation, claims and evidence. A new computer needs a suitable runtime. |
-| Project knowledge | Git history, decisions, orders, tests and reports | These travel with the project when preserved. Local refs, live approvals, sessions and checkout state need separate care. |
+<div align="justify">
+
+I wanted to change which model builds the next feature without changing how I know it works. So I split the workflow into three parts. **Models** fill roles, **T3 Code** coordinates them, and **Git** keeps the project’s memory.
+
+</div>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/architecture-light.svg">
+    <img alt="Agentic Workflow architecture: swappable machines, coding app, and model subscriptions above a durable Git repository" src="docs/architecture-light.svg" width="100%">
+  </picture>
+</p>
+
+<div align="justify">
+
+**Change subscriptions.** If I drop Gemini or switch to Claude, I just [approve a new role mapping](OPERATING.md#models-permissions-and-context) before the next order. The [role instructions](template/workflow/agents/) stay the same.
+
+**Change machines.** The repository travels across operating systems and clouds. I set up compatible tools, accounts and permissions on the new machine. Live jobs and approvals stay on the original host.
+
+**Change coding apps.** I can point a new agent at the same project files. To automate the workflow in another app, I’d need an [adapter](native/) for approvals, isolated work and verification.
+
+**Change Git hosts.** Moving off GitHub keeps every commit ID intact. Replacing Git itself would require equivalents for worktrees and the checks that tie each verdict to an exact commit.
+
+</div>
+
+---
+
+## Working with Taskforce
+
+<div align="justify">
+
+**Taskforce** is the development workflow I use with this setup. You talk through a feature with the Architect, agree on what counts as done and approve one work order. For an eligible STANDARD change, T3 handles the handoffs from there.
+
+</div>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg">
+    <img alt="Working with Taskforce: recursive alignment between you and the Architect, Work Order approval, automated Builder, Tests, and Verifier loop in T3, returning a verified review branch" src="docs/workflow-light.svg" width="100%">
+  </picture>
+</p>
+
+<div align="justify">
+
+Taskforce allows [three attempts in total](native/bridge.py), including the first build. It stops if the evidence is unclear or the last attempt fails.
+
+You don’t have to pick a mode. The Architect [chooses the lightest eligible tier](OPERATING.md#pick-a-tier). A typo in docs stays in one session with **QUICK**, features default to **STANDARD**, and sensitive work gets specialist review and tested rollback under **CRITICAL**.
+
+</div>
+
+---
 
 ## Try the starter locally
 
-Use Git with your own author identity and Python 3.12. Choose an unused directory outside your projects. Review the source before running it. For repeatable installation, get the full public commit ID you trust and set `REVIEWED_SHA` to it. Keep this checkout separate from the project it creates.
+<div align="justify">
+
+You need Python 3.12 and Git with your author identity configured. Review the [starter script](factory.py), then run these commands where both directory names are free.
+
+</div>
 
 ```sh
-git clone --single-branch --no-tags https://github.com/mteyra/agentic-workflow.git agentic-workflow &&
+git clone https://github.com/mteyra/agentic-workflow.git &&
 cd agentic-workflow &&
-git switch --detach "${REVIEWED_SHA:?Set REVIEWED_SHA to the reviewed full Git SHA}" &&
-test "$(git rev-parse HEAD)" = "$REVIEWED_SHA" &&
-test -z "$(git status --porcelain)"
+python3 -B factory.py ../my-project
 ```
 
-From that clean checkout, with a new sibling path named `example`, run
+<div align="justify">
 
-```sh
-python3 -B factory.py ../example --dry-run &&
-python3 -B factory.py ../example &&
-git -C ../example status --short --branch
-```
+The starter runs **18 checks** and creates a separate Git repository. Open `my-project`, fill in `PROJECT.md` and point your coding agent at `AGENTS.md`. You can start without T3.
 
-Expect a plan, then a local Git repository on `main` with the starter checks passing. Look at `../example/AGENTS.md`, `PROJECT.md` and `workflow/LOOP.md` inside the new project. No provider, remote, T3 registration or live workflow is created. The manifest checks file consistency. It cannot authenticate the release by itself.
+</div>
 
-For a first conversation, open **Add project** in T3, select the new directory, then **New thread**. Check the environment, workspace, single authorized provider, model and permission mode before you send anything. On a new setup, have the project owner authorize a suitable conversation account first. Ask the first question above. For implementation, use [the baseline and approval steps](OPERATING.md#prepare-a-native-order). Bring your own authorized accounts. Never put credentials into the project.
+### Make it part of your project
 
-**Known 2.0.0 check limitation.** Creation runs 18 starter checks successfully before the initial commit. For subsequent project checks use a review branch. On committed `main` one adapter test expects a denial where the hook returns a neutral response. See [the reproduction and limits](OPERATING.md#offline-distribution-checks). This never authorizes deployment.
+<div align="justify">
 
-To check the distribution without calling a model, run `python3 -B test_factory.py` and `python3 -B test_lanes.py` from its root.
+Try the handoff yourself. Record a decision and the alternative you ruled out in `workflow/decisions.md`. Update `workflow/STATE.md` with the next step. On a working branch, commit both and ask a fresh agent to start at `AGENTS.md`. Can the new agent explain where you left off and why?
 
-If you already have a project, [compare or upgrade it](OPERATING.md#upgrade-or-adopt) on a separate branch. Keep its decisions, toolchain and safeguards. Do not initialize over it.
+For an existing repository, [compare the starter on a branch](OPERATING.md#upgrade-or-adopt) and keep your project’s own rules. For [native T3 automation](OPERATING.md#prepare-a-native-order), register the project and get its acceptance tests and provider profiles approved on `main` before the first order.
+
+</div>
+
+---
 
 ## What has been exercised
 
-This tree uses Taskforce **2.0.0**. Its factory, project skeleton, native code and tests retain the released behavior. The public documentation and manifest have their own Git revision. A prior release archive and this checkout have different bytes.
+<div align="justify">
 
-I used the automatic path for a bounded local Python CLI with 21 passing tests and fresh independent review. The tested host used Linux, T3 Code 0.1.16, Python 3.12.3, Git 2.43.0, Node 24.24.0 and bubblewrap 0.9.0. The automatic path requires an existing test baseline, no Git remote and small Python-only source changes. The [exact limits](OPERATING.md#automatic-execution-boundary) matter.
+**Three builds passed all 16 tests. Independent review caught defects in each.**
 
-For a web application, remote repository, sensitive change or other stack I use [supervised delivery](OPERATING.md#supervised-delivery) with the project's own tools. Hook support varies by client. Tests can miss behavior. A fresh reviewer can be wrong. Hosted CI, cross-host recovery and phone notifications are outside the demonstrated guarantees.
+The first pilot was a read-only Git tool. On the third attempt, the Verifier spotted a case where reading a Git split index changed a file's timestamp. Taskforce enforced its [three-attempt limit](native/bridge.py) and stopped.
 
-I add a tool, prompt or skill to the catalog when it solves a real recurring problem and survives review. The [release notes](CHANGELOG.md) keep deferred work separate from current behavior. See the [MIT license](LICENSE) and [provenance notes](NOTICE.md).
+A separately approved fix made the tool skip that layout and explain why. It passed independent verification and **all 21 tests**, including five new regression checks.
+
+Taskforce 2.0.0 supports [automatic execution](OPERATING.md#automatic-execution-boundary) for small, local Python changes with existing tests and no Git remote. Other stacks use [supervised delivery](OPERATING.md#supervised-delivery) with their own tools.
+
+</div>
+
+<details>
+<summary>Tested environment and offline checks</summary>
+
+Linux, T3 Code 0.1.16, Python 3.12.3, Git 2.43.0, Node 24.24.0 and bubblewrap 0.9.0.
+
+Run the distribution checks from the repository root.
+
+```sh
+python3 -B test_factory.py &&
+python3 -B test_lanes.py
+```
+
+For generated projects, rerun checks on a [review branch](OPERATING.md#offline-distribution-checks). In 2.0.0 one adapter test incorrectly expects a denial on committed `main`.
+
+</details>
+
+---
+
+<p align="center">
+  <a href="CHANGELOG.md">Release notes</a> &nbsp;·&nbsp;
+  <a href="LICENSE">MIT license</a> &nbsp;·&nbsp;
+  <a href="NOTICE.md">Provenance</a>
+</p>
