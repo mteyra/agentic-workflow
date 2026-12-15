@@ -22,11 +22,7 @@ It feels like a new frontier model comes out every week. I like trying them, but
 
 ## So I made everything replaceable
 
-<div align="justify">
 
- **Models** fill roles, **T3 Code** coordinates them, and **Git** keeps the project’s memory.
-
-</div>
 
 <p align="center">
   <picture>
